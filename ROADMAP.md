@@ -66,3 +66,4 @@ Goal: results that fit the learner's level better WITHOUT losing much relevance.
 - [x] Placement guessing bias: guessing-aware (posterior mean) estimate in Python and JS, evaluated with simulated learners in en and es (see CHANGELOG). Open idea: 12 cloze items (error 0.108 -> 0.090 simulated).
 
 - [x] Recommended topics evaluated per language (en and es) and rule changed to near-share + ladder bonus (see CHANGELOG, recommend_eval.py). Next idea: evaluate read-next ordering per language.
+- [x] 12-item placement test evaluated (error 0.099 -> 0.083 at slope 8); default stays 8 items, see data/placement_eval.json.
