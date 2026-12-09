@@ -77,6 +77,18 @@ def _stemmer(lang):
     return _STEMS[lang]
 
 
+def stem_tokens(text: str, lang: str):
+    """Always-stemmed tokens (en/es Snowball) for the separate stemmed BM25 field."""
+    toks = index_tokens(text, lang)
+    if lang not in _SNOW or os.environ.get("LL_STEM") == "1":
+        return toks
+    import snowballstemmer
+    key = ("always", lang)
+    if key not in _STEMS:
+        _STEMS[key] = snowballstemmer.stemmer(_SNOW[lang]).stemWord
+    return [_STEMS[key](w) for w in toks]
+
+
 def sentences(text: str):
     return [s for s in SENT_SPLIT.split(strip_headings(text)) if len(s.strip()) > 1]
 
