@@ -13,7 +13,7 @@ import numpy as np
 from .config import DATA_DIR, LANGUAGES, MODEL_DIR, RAW_DIR
 from .difficulty import feature_matrix, level_of, train
 from .search import BM25Index
-from .textproc import index_tokens, sentences, strip_headings, words
+from .textproc import index_tokens, stem_tokens, sentences, strip_headings, words
 
 LABELED = {"en", "es"}
 
@@ -78,6 +78,12 @@ def main():
 
     with open(DATA_DIR / "index.pkl", "wb") as f:
         pickle.dump({"docs": dict(docs_out), "indexes": indexes}, f)
+    for lg in ("en", "es"):  # stemmed postings beside the unstemmed ones (BM25-only stage, opt-in)
+        if lg in docs_out:
+            si = BM25Index().build([stem_tokens((d["title"] + " ") * 3 + d["text"], lg) for d in docs_out[lg]])
+            with open(DATA_DIR / f"index_stem_{lg}.pkl", "wb") as f:
+                pickle.dump(si, f)
+            print(f"  stemmed {lg}: {len(si.idf)} terms")
     for lg in docs_out:  # one file per language, for lazy loading
         with open(DATA_DIR / f"index_{lg}.pkl", "wb") as f:
             pickle.dump({"docs": {lg: docs_out[lg]}, "indexes": {lg: indexes[lg]}}, f)
