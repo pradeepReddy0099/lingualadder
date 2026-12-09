@@ -1,7 +1,7 @@
 """LinguaLadder as a Streamlit app.
 
 Run locally:   streamlit run streamlit_app.py
-On first start it builds the indexes from data/raw (about 15 s) if they are missing.
+On first start it builds the indexes from data/raw (about a minute) if they are missing.
 """
 import subprocess
 import sys
@@ -20,7 +20,7 @@ EXAMPLES = {"en": ["volcano", "chocolate", "Frida Kahlo", "chess", "football"],
             "es": ["volcán", "chocolate", "Frida Kahlo", "ajedrez", "fútbol"]}
 
 
-@st.cache_resource(show_spinner="Building the search index (first start only, about 15 s)...")
+@st.cache_resource(show_spinner="Building the search index (first start only, about a minute)...")
 def load_engine():
     if not all((DATA_DIR / f"index_{l}.pkl").exists() for l in ("en", "es")):
         subprocess.run([sys.executable, "-m", "lingualadder.build"], check=True)
