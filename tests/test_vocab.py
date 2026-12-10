@@ -42,11 +42,3 @@ def test_known_words_sizes_and_looked_up_removed():
         w = sorted(b)[0]
         assert w not in ll.known_words(lang, "beginner", [w])
 
-
-def test_flask_search_uses_looked_up_words_without_error():
-    from app import app
-    for lang in ("en", "es"):
-        c = app.test_client()
-        c.post('/', data={'target': lang, 'native': 'te', 'level': 'beginner'})
-        r = c.get('/search?q=volcan' if lang == 'es' else '/search?q=volcano')
-        assert r.status_code == 200

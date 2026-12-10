@@ -18,7 +18,7 @@ from .textproc import ALL_FEATURE_NAMES, FEATURE_NAMES, ext_features, features, 
 BASE_DIM = len(FEATURE_NAMES)
 
 RARE_TOP_K = 3000
-EXTENDED = True    # base 8 features + extended features (see difficulty_exp.py)
+EXTENDED = True    # base 8 features + extended features (see experiments/difficulty_exp.py)
 
 
 def rare_vocab(texts, lang, k=RARE_TOP_K):

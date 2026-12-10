@@ -1,5 +1,7 @@
-from app import app
 from lingualadder.recommend import rank_topics, recommended
+from lingualadder.search import LinguaLadder
+
+ENGINE = LinguaLadder()
 
 
 def _docs(n, topic, diff):
@@ -15,7 +17,6 @@ def test_rank_prefers_topics_near_target_and_demotes_read():
 
 
 def test_topics_follow_level_en_es():
-    from app import ENGINE
     for lang in ("en", "es"):
         docs = ENGINE.docs[lang]
         easy, _ = recommended(docs, lang, 0.15)
@@ -23,19 +24,6 @@ def test_topics_follow_level_en_es():
         assert n >= 250 and len(easy) == len(hard) == 14
         assert [c["topic"] for c in easy] != [c["topic"] for c in hard]
         assert all(c["label"] for c in easy + hard)
-
-
-def test_chips_and_reading_history_in_flask():
-    for lang, ui in (("en", "en"), ("es", "es")):
-        c = app.test_client()
-        c.get(f"/ui/{ui}")
-        c.post("/", data={"target": lang, "native": "en", "level": "beginner"})
-        html = c.get("/search").get_data(as_text=True)
-        assert 'class="chip' in html and ("Recommended topics" if ui == "en" else "Temas recomendados") in html
-        assert html.count('class="chip"') + html.count('class="chip seen"') >= 14
-        assert c.get("/search?topics=all").get_data(as_text=True).count('class="chip') > 200
-        first = html.split('class="chip" href="')[1].split('"')[0]
-        assert c.get(first).status_code == 200
 
 
 def test_share_rule_and_ladder_bonus():
@@ -49,7 +37,6 @@ def test_share_rule_and_ladder_bonus():
 
 
 def test_chips_vary_with_level_in_both_languages():
-    from app import ENGINE
     for lang in ("en", "es"):
         docs = ENGINE.docs[lang]
         seen = set()

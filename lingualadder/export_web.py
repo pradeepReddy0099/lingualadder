@@ -1,8 +1,11 @@
-"""Export a compact per-language JSON index for the static, in-browser version (web/).
+"""Export the full-corpus per-language JSON index for the in-browser version (docs/app).
+
+Writes data/web/<lang>.json (not committed). The JS tests and the parity check use it; GitHub Pages serves the
+smaller sample made from it (python -m lingualadder.export_sample -> docs/app/data/).
 
 python -m lingualadder.export_web [lang ...]
 
-File layout (web/data/<lang>.json):
+File layout (data/web/<lang>.json):
   {"lang", "n", "avgdl", "k1", "b", "alpha", "sigma", "topic_weight", "on_topic_min", "on_topic_first", "targets",
    "docs":  [[id, title, url, snippet, difficulty, level, words, topic, source], ...],
    "dl":    [doc_len, ...],
@@ -16,7 +19,7 @@ from .config import ALPHA, CANDIDATES, DATA_DIR, LEVELS, ON_TOPIC_FIRST, ON_TOPI
 from .search import LinguaLadder
 from .textproc import STOP, is_cjk
 
-WEB_DATA = DATA_DIR.parent / "web" / "data"
+WEB_DATA = DATA_DIR / "web"
 DEFAULT_LANGS = ["en", "es"]
 
 
@@ -51,7 +54,7 @@ def export_lang(ll, lang):
 
 def topic_labels(docs, lang):
     """Display label per seed topic: the seed article's own title when this language has one, else (Spanish)
-    the Wikipedia language-link label from data/topic_labels_es.json (python -m lingualadder.topic_labels)."""
+    the Wikipedia language-link label from data/topic_labels_es.json (python -m corpus_tools.topic_labels)."""
     import json
     from lingualadder.config import DATA_DIR
     labels = {d["topic"]: d["title"] for d in docs if d.get("topic") and d.get("en_title") == d["topic"] and not d.get("easy")}
