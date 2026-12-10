@@ -1,10 +1,5 @@
-"""BM25 retrieval plus level-aware re-ranking (the core LinguaLadder algorithm).
-
-final(d) = ALPHA * bm25(d) / max_bm25  +  (1 - ALPHA) * exp(-(diff(d) - t)^2 / (2 * SIGMA^2))
-
-where diff(d) in [0, 1] is the article's predicted difficulty and t is the
-learner's target level.
-"""
+"""BM25 retrieval plus level-aware re-ranking, the core LinguaLadder algorithm: score = ALPHA * bm25 / max_bm25 +
+(1 - ALPHA) * exp(-(difficulty - target)^2 / (2 * SIGMA^2))."""
 import json
 import math
 import pickle

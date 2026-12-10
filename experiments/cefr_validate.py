@@ -1,15 +1,5 @@
-"""Validate the difficulty score and the A1-C2 bands against externally CEFR-labelled texts.
-
-Data (UniversalCEFR, downloaded once into data/external/, not committed):
-  en: Cambridge exam reading texts (A2-C2, 331 docs) + ELG CEFR (A1-C2, 712 docs)
-  es: Kwiziq reading texts (A1-C1, 206 docs) + Habla Cultura paragraphs (A2-C1, 713, paragraph level)
-Method: score every text with the production difficulty model, z-scoring the features with the
-corpus statistics of its own language (exactly what build.py does for corpus articles).
-Reports Spearman correlation, accuracy of the current bands, and bands re-fit on half of the texts
-and tested on the other half. Writes data/cefr_validation.json.
-
-Usage: python -m experiments.cefr_validate [--fit]
-"""
+"""Checks the difficulty score and the A1-C2 bands against externally CEFR-labelled texts (UniversalCEFR); `--fit`
+re-fits the band cut-offs. Writes data/cefr_validation.json."""
 import json
 import pickle
 import sys

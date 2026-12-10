@@ -1,9 +1,5 @@
-"""LinguaLadder on Streamlit, with the same interface as the browser demo (docs/app).
-
-Run locally:   streamlit run streamlit_app.py
-The page, styles and scripts come from docs/app in this repo; the search data (docs/app/data/*.json)
-is loaded from the GitHub Pages copy of the same folder.
-"""
+"""LinguaLadder on Streamlit with the same interface as the browser demo: page code from docs/app, search data from
+the GitHub Pages copy. Run `streamlit run streamlit_app.py`."""
 from pathlib import Path
 
 import streamlit as st

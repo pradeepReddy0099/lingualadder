@@ -1,6 +1,5 @@
-"""Spanish display labels for every seed topic, from English Wikipedia's language links
-(en title -> es title). Writes data/topic_labels_es.json; export_web uses it when a topic has no
-Spanish seed article of its own. Usage: python -m corpus_tools.topic_labels"""
+"""Writes a Spanish name for every topic (data/topic_labels_es.json) from English Wikipedia's language links. Run
+`python -m corpus_tools.topic_labels`."""
 import json, re, urllib.parse, urllib.request
 from lingualadder.config import DATA_DIR
 OUT = DATA_DIR / "topic_labels_es.json"

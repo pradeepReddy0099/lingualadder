@@ -1,7 +1,5 @@
-"""Read-next ordering per language: step size of the suggested next article.
-Rules: nearest (current: nearest harder), goal (harder article closest to +GOAL, within 0.02..0.20).
-Measured over every article as the start: share with a harder suggestion, median/mean step, share of steps in [0.02,0.15].
-python -m experiments.readnext_eval -> data/readnext_eval.json"""
+"""Compares rules for choosing the "read next" article by the size of the difficulty step they suggest. Writes
+data/readnext_eval.json."""
 import json, statistics as st
 from lingualadder.config import DATA_DIR
 from lingualadder.search import LinguaLadder

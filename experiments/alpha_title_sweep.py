@@ -1,7 +1,5 @@
-"""Alpha x sigma sweep of the re-ranker with the exact-title bonus on (en and es, mean of the three levels).
-
-python -m experiments.alpha_title_sweep   -> data/alpha_title_sweep.json
-"""
+"""Sweeps the re-ranker's alpha and sigma with the exact-title bonus on (en and es) and writes
+data/alpha_title_sweep.json."""
 import json
 
 import numpy as np

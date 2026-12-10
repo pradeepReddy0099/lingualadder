@@ -1,10 +1,5 @@
-"""Display-only split of the crowded top CEFR band (python -m experiments.cefr_split).
-
-The validated cuts (search.CEFR_CUTS) put 67% of English articles in C2 and 79% of Spanish ones in C1.
-For display, the crowded band is halved at its corpus median: the upper half gets a "+" (e.g. C2+).
-Filtering and placement keep using the validated bands; "+" only adds detail inside one band.
-Prints the median to paste into search.CEFR_SPLIT and writes data/cefr_split.json.
-"""
+"""Splits the crowded top CEFR band at its corpus median for display only (e.g. C2 / C2+). Prints the median for
+search.CEFR_SPLIT and writes data/cefr_split.json."""
 import json
 from collections import Counter
 from lingualadder.config import DATA_DIR

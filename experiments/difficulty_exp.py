@@ -1,12 +1,5 @@
-"""Difficulty-model experiments: extra features x model families.
-
-Compares, with the same 5-fold stratified CV and leave-one-language-out
-protocol as evaluate.py:
-  feature sets : base (8 original features) / base + extended features
-  models       : logistic regression, calibrated LR (C tuned), gradient boosting
-
-Usage: python -m experiments.difficulty_exp   (writes data/difficulty_exp.json)
-"""
+"""Compares difficulty-model variants (extra features; logistic regression, calibrated LR, gradient boosting) with
+the same cross-validation as evaluate.py. Writes data/difficulty_exp.json."""
 import json
 
 import numpy as np

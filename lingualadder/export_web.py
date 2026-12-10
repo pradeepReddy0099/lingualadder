@@ -1,17 +1,5 @@
-"""Export the full-corpus per-language JSON index for the in-browser version (docs/app).
-
-Writes data/web/<lang>.json (not committed). The JS tests and the parity check use it; GitHub Pages serves the
-smaller sample made from it (python -m lingualadder.export_sample -> docs/app/data/).
-
-python -m lingualadder.export_web [lang ...]
-
-File layout (data/web/<lang>.json):
-  {"lang", "n", "avgdl", "k1", "b", "alpha", "sigma", "topic_weight", "on_topic_min", "on_topic_first", "targets",
-   "docs":  [[id, title, url, snippet, difficulty, level, words, topic, source], ...],
-   "dl":    [doc_len, ...],
-   "terms": {term: [idf, d0, tf0, d1-d0, tf1, ...]}}     (doc ids delta-coded, tf as ints)
-The JS side recomputes BM25 exactly as search.py does, then applies the same reranker.
-"""
+"""Exports the full-corpus search index as JSON for the browser app (data/web/<lang>.json, not committed). Run
+`python -m lingualadder.export_web`; export_sample makes the Pages sample from it."""
 import json
 import sys
 
@@ -23,6 +11,11 @@ WEB_DATA = DATA_DIR / "web"
 DEFAULT_LANGS = ["en", "es"]
 
 
+# File format, read by docs/app/ll.js:
+#   {"lang", "n", "avgdl", "k1", "b", "alpha", "sigma", "topic_weight", "on_topic_min", "on_topic_first", "targets",
+#    "docs":  [[id, title, url, snippet, difficulty, level, words, topic, source], ...],
+#    "dl":    [doc_len, ...],
+#    "terms": {term: [idf, d0, tf0, d1-d0, tf1, ...]}}     (doc ids delta-coded, tf as ints)
 def export_lang(ll, lang):
     docs = ll.docs[lang]
     ix = ll.indexes[lang]

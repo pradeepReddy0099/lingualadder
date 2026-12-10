@@ -1,17 +1,5 @@
-"""Graduate-level evaluation: baselines, ablations, paired significance tests.
-
-Systems compared (same BM25 top-100 candidates, same fusion formula):
-  BM25          relevance only
-  Readability   level fit from a readability-formula model (sentence + word length only)
-  LL-noRarity   full model minus the word-rarity feature (ablation)
-  LinguaLadder  full model
-
-Per query, metrics are averaged over the three learner levels. Significance:
-paired two-sided randomization test (10,000 permutations) and Wilcoxon signed-rank,
-LinguaLadder vs each other system, over queries.
-
-Usage: python -m experiments.grad_eval
-"""
+"""Compares BM25, a readability-formula baseline, a no-word-rarity ablation and full LinguaLadder, with paired
+significance tests over queries. Writes data/grad_eval.json."""
 import json, math
 from collections import defaultdict
 import numpy as np

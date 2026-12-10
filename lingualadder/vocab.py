@@ -1,9 +1,5 @@
-"""Estimated known-word set of a learner, used by the vocabulary-aware term of search().
-
-Words are ranked by how many article openings (snippets) contain them, ties broken alphabetically
-(so the static web version builds the identical list). A learner at a level is assumed to know the
-N most frequent words (VOCAB_SIZES), minus any word they looked up (those are not known yet).
-"""
+"""A learner's estimated known words: the N most frequent words for their level (ranked by how many article
+openings contain them), minus the words they looked up."""
 from collections import Counter
 
 from .config import VOCAB_SIZES

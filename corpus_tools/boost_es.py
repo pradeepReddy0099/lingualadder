@@ -1,12 +1,5 @@
-"""Grow the Spanish corpus to parity with English (user request 2026-11-12: Spanish and English equally important).
-
-python -m corpus_tools.boost_es [--easy-target N] [--total-target N]
-
-For each seed topic, searches Vikidia (easy Spanish) and Spanish Wikipedia with the topic's Spanish label
-and appends new, de-duplicated articles to data/raw_big/es_boost.jsonl (resumable). Defaults: reach the
-English counts for easy (Simple English) and total articles. Merge into data/raw/ afterwards
-(python -m corpus_tools.boost_es --merge), then rebuild and run the coverage check.
-"""
+"""Grows the Spanish corpus to the size of the English one by searching Vikidia and Spanish Wikipedia for each
+topic (resumable). Run `python -m corpus_tools.boost_es`, then `--merge` to copy the result into data/raw/."""
 import argparse, glob, json, pickle, shutil
 from concurrent.futures import ThreadPoolExecutor
 

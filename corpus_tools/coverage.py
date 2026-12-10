@@ -1,15 +1,6 @@
-"""Level coverage: every topic should have at least one beginner, intermediate and advanced article.
-
-python -m corpus_tools.coverage            report gaps (writes data/coverage.json)
-python -m corpus_tools.coverage --fill     fetch candidates for every gap into data/raw/fill_<lang>.jsonl,
-                                           rebuild, re-check; repeats up to --rounds times
-
-Difficulty scores are z-scored within each language, so a new article's level is only known after a
-rebuild; that is why filling works in rounds. Candidates per gap:
-  beginner      easy-source search (Simple English Wikipedia / Vikidia) for the topic
-  intermediate  easy-source search plus short regular articles (fewer than ~700 words) from Wikipedia search
-  advanced      regular Wikipedia search
-"""
+"""Checks that every topic has a beginner, an intermediate and an advanced article (writes data/coverage.json).
+With `--fill` it fetches articles for the gaps and rebuilds, in rounds, since an article's level is only known
+after a rebuild."""
 import argparse, json, subprocess, sys
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor

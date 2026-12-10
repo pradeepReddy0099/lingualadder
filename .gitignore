@@ -9,3 +9,4 @@ data/web/
 data/external/
 data/index_*.pkl
 data/home_meta.json
+tests/

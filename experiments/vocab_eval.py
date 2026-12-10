@@ -1,26 +1,6 @@
-"""Vocabulary experiments: the vocabulary-aware search term, and what looked-up ("new word") marks are worth.
-
-A simulated learner knows the N most frequent words of the language (frequency = number of article openings
-containing the word; N = 300 / 1,500 / 5,000 for beginner / intermediate / advanced). Both parts use the same
-queries and relevance as evaluate.py.
-
-beta    Vocabulary-aware re-ranking (the `known`/`beta` option in search()). Each learner searches at their
-        level's target; for several beta values we measure nDCG@10, P@10, known-word coverage (mean share of
-        tokens in the top-10 snippets the learner knows) and readable share (top-10 snippets with >= 90% known).
-        -> data/vocab_eval.json
-lookup  A learner whose true level differs from the level they declared. In a session of 30 topic queries
-        they read the top result's snippet and mark up to MAXMARK words they do not know. Arms:
-          fixed  nothing is learned from the session (declared target, declared known set)
-          marks  marked words leave the known set (what the app does)
-          adapt  marks plus a difficulty nudge: if the share of unknown words in the top snippet is above HARD
-                 the target goes down by STEP; below EASY it goes up by STEP (a learner who marks nothing is
-                 not asked anything, so EASY needs the 'too easy' button in the real app)
-          hard   like adapt but only the downward nudge (what lookups alone can tell us)
-        Measured over the whole session and the last 10 queries: nDCG@10, coverage and readable share under
-        the TRUE vocabulary.  -> data/lookup_eval.json
-
-python -m experiments.vocab_eval [beta|lookup]   (default: both)
-"""
+"""Evaluates the vocabulary-aware ranking term (beta) and what looked-up "new word" marks are worth, on simulated
+learners. Run `python -m experiments.vocab_eval [beta|lookup]`; writes data/vocab_eval.json and
+data/lookup_eval.json."""
 import json
 import sys
 
@@ -35,6 +15,8 @@ from .evaluate import build_queries, ndcg
 
 BETAS = (0.0, 0.1, 0.3, 0.5, 1.0, 2.0)
 HARD, EASY, STEP, MAXMARK, N_Q = 0.20, 0.03, 0.07, 5, 30
+# Lookup arms: fixed = learns nothing; marks = marked words leave the known set (what the app does);
+# adapt = marks + target nudged down if > HARD of the top snippet is unknown, up if < EASY; hard = only the down nudge.
 ARMS = ("fixed", "marks", "hard", "adapt")
 
 

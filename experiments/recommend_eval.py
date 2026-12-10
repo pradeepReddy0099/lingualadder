@@ -1,16 +1,5 @@
-"""Recommended topics, per language: do the 14 chips fit the learner's level?
-
-For 9 learner targets (corpus difficulty quantiles 0.1 ... 0.9) the top-14 topics are scored on
-  usable   share of chips with >= 3 articles within 0.15 of the target (enough to read at that level)
-  ladder   share of chips with at least one article within 0.15 of the target AND one clearly easier and one clearly harder
-  share    mean share of a chip's articles that are within 0.15 of the target
-  near     mean number of articles within 0.15 of the target per chip
-  size     median article count of the chips (large values mean big topics always win)
-  covered  distinct topics shown over the 9 targets (of all topics with >= 3 articles)
-Rules compared: current (near + 0.05 n), capped (min(near, CAP) + 0.05 n), ladder (capped + bonus for a climbable topic),
-share (near / n), share_ladder (share + bonus for a topic with 3+ near articles and easier and harder ones).
-python -m experiments.recommend_eval   -> data/recommend_eval.json
-"""
+"""Compares rules for picking the 14 recommended topics by how well they fit the learner's level at 9 targets.
+Writes data/recommend_eval.json."""
 import json
 import statistics as st
 

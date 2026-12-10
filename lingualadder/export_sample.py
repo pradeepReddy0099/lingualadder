@@ -1,8 +1,6 @@
-"""Build the small, topic-balanced SAMPLE of the web index that GitHub Pages serves (the full index is ~50 MB).
-
-Per language and topic it keeps up to 2 beginner, 1 intermediate and 1 advanced article (deterministic),
-re-numbers postings and keeps the full-corpus idf. Reads data/web/<lang>.json (python -m lingualadder.export_web).
-Usage: python -m lingualadder.export_sample [--out DIR] [lang ...]   (default: docs/app/data, en es)"""
+"""Builds the small, topic-balanced sample of the browser index that GitHub Pages serves (up to 2 beginner, 1
+intermediate and 1 advanced article per topic). Run `python -m lingualadder.export_sample` (reads data/web/, writes
+docs/app/data/)."""
 import argparse, hashlib, json, os
 from collections import defaultdict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

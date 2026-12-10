@@ -1,11 +1,5 @@
-"""Placement-test scoring model: the adaptive staircase and the guessing-aware ability estimate.
-
-The placement test itself runs in the browser (docs/app/placement.js). This is the same staircase and
-estimate in Python, used by experiments/placement_eval.py to compare estimators on simulated learners;
-tests/test_placement.py checks that both versions give the same numbers.
-Reading part of the test: each item is at a difficulty quantile; a staircase moves the quantile up after a
-correct answer and down after a wrong one, with a shrinking step.
-"""
+"""Python copy of the browser placement test's scoring (adaptive staircase and guessing-aware estimate), used by
+experiments/placement_eval.py."""
 import math
 
 

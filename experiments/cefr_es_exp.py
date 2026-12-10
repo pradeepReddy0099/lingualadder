@@ -1,11 +1,5 @@
-"""Spanish CEFR head experiment with the CAES learner corpus (UniversalCEFR/caes_es, A1-C1, 31k essays).
-
-Questions (all Spanish):
-  1. does the production difficulty score rank CAES essays by CEFR level (Spearman)?
-  2. does a ridge head on the 15 features transfer BETWEEN sources (train CAES -> test Kwiziq, train Kwiziq -> test CAES)?
-  3. does it still put Vikidia (easy) articles below Wikipedia articles, i.e. does it transfer to long articles?
-Writes data/cefr_es_exp.json. Usage: python -m experiments.cefr_es_exp
-"""
+"""Tests whether a Spanish CEFR model trained on the CAES learner essays ranks Spanish texts and articles better
+than the production difficulty score. Writes data/cefr_es_exp.json."""
 import json
 import pickle
 import random

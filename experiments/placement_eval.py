@@ -1,9 +1,5 @@
-"""Simulated-learner comparison of placement estimators (guessing-aware scoring).
-
-Learner model: P(correct | ability a, item quantile q) = 0.25 + 0.75 * sigmoid(slope * (a - q)).
-The estimators only ever assume slope 8; the true slope is varied to check robustness.
-Run: python -m experiments.placement_eval   (writes data/placement_eval.json)
-"""
+"""Compares placement estimators (mean of the last 4 steps vs. guessing-aware EAP) on simulated learners. Writes
+data/placement_eval.json."""
 import json
 import math
 import random

@@ -1,9 +1,5 @@
-"""Targeted fill for stubborn coverage gaps: hand-picked related search terms per topic (and language).
-
-python -m corpus_tools.coverage_extra     fetch candidates for the current gaps into data/raw/fill_<lang>.jsonl
-Then rebuild (python -m lingualadder.build) and re-run python -m corpus_tools.coverage.
-Candidates come from the easy source (Simple English Wikipedia / Vikidia) and from short regular articles.
-"""
+"""Fills stubborn coverage gaps using hand-picked search terms per topic, into data/raw/fill_<lang>.jsonl. Rebuild
+and re-run `python -m corpus_tools.coverage` afterwards."""
 import json
 from concurrent.futures import ThreadPoolExecutor
 

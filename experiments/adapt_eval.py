@@ -1,6 +1,5 @@
-"""Offline simulation of the adaptive target: a simulated learner has a hidden ideal difficulty,
-gives too_easy/too_hard feedback on the top result, and we measure how far result difficulty
-is from the ideal with and without adaptation."""
+"""Simulates learners with a hidden ideal difficulty who give too easy / too hard feedback, and measures how close
+the results get to that ideal with and without adaptation."""
 import json, numpy as np
 from lingualadder.search import LinguaLadder, adapt_target
 from lingualadder.config import DATA_DIR

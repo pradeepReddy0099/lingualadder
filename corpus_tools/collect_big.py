@@ -1,13 +1,5 @@
-"""Resumable large collection for English and Spanish (target ~5,000 articles per language).
-
-Stages are cached in data/raw_big/ so the script can be re-run until it finishes:
-  1. titles.json  - topical English titles from `morelike:` over many seed topics
-  2. links.json   - interlanguage links (es, simple)
-  3. <source>.jsonl - article text, appended; already-fetched titles are skipped
-At the end, `--finalize` writes capped files into data/raw/.
-
-Usage: python -m corpus_tools.collect_big [--per-seed 40] [--target 5000] [--finalize]
-"""
+"""Resumable large collection (~5,000 articles per language) that caches each stage in data/raw_big/. Run `python
+-m corpus_tools.collect_big`, then `--finalize` to write capped files into data/raw/."""
 import argparse, json, random, time
 from concurrent.futures import ThreadPoolExecutor
 from lingualadder.config import RAW_DIR, SEED_TOPICS, EASY_SOURCES, wiki_api

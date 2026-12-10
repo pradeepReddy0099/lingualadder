@@ -1,17 +1,5 @@
-"""Evaluation for the proposal's three questions.
-
-1. Difficulty model: accuracy / F1 on easy vs. regular articles
-   - 5-fold cross-validation on the labeled languages (en, es, fr)
-   - leave-one-language-out: train on two languages, test on the third
-   - baseline: only sentence length + word length (a readability-formula-like model)
-2. Retrieval quality: Precision@10 and nDCG@10. Queries are the seed topics written
-   in each language (the seed article's own title there). An article is relevant if
-   it was collected for that topic.
-3. Level match: share of the top 10 whose difficulty is within 0.15 of the learner's
-   target, for plain BM25 vs. LinguaLadder re-ranking, for every level.
-
-Usage: python -m experiments.evaluate   (writes data/eval_results.json and data/eval_report.md)
-"""
+"""Main evaluation: difficulty-model accuracy, retrieval quality (P@10, nDCG@10) and level match, plain BM25 vs.
+LinguaLadder. Writes data/eval_results.json and data/eval_report.md."""
 import json
 import math
 from collections import defaultdict

@@ -1,15 +1,6 @@
-"""Title queries: when the query is (a version of) an article's title, does that article come first? (en and es)
-
-Three query types, each tied to one score bonus in search.py:
-  nav      the exact title of a topic article (the topic chips the apps show), at the 3 level targets;
-           also reports the level fit of the top 10, so the cost of the bonus is visible.
-           Bonus: TITLE_BONUS, swept over the values given on the command line.  -> data/nav_eval.json
-  prefix   the first 2 words of a 3-5 word title.     Bonus: PREFIX_MATCH (0 vs 0.25).  -> data/prefix_eval.json
-  reorder  the words of a 2-3 word title, reversed.    Bonus: REORDER_MATCH (0 vs 0.5).  -> data/reorder_eval.json
-
-python -m experiments.title_eval                 run all three
-python -m experiments.title_eval nav [bonus ...] run one (nav takes optional title-bonus values)
-"""
+"""When the query is an article's title (exact, its first two words, or its words reversed), does that article rank
+first? Run `python -m experiments.title_eval [nav|prefix|reorder]`; writes data/nav_eval.json, prefix_eval.json and
+reorder_eval.json."""
 import json
 import sys
 import unicodedata
