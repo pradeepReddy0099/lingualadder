@@ -28,7 +28,7 @@ python -m lingualadder.build      # trains the difficulty model, builds BM25 ind
 
 Or run `./run.sh` (install, build, evaluate, serve the app).
 
-**Dependencies** (`requirements.txt`): requests, regex, numpy, scikit-learn, scipy, snowballstemmer, pytest;
+**Dependencies** (`requirements.txt`): requests, regex, numpy, scikit-learn, scipy, snowballstemmer;
 streamlit and pandas for the Streamlit wrapper ([`streamlit_app.py`](streamlit_app.py), same interface as the demo).
 
 **Reproduce the results**
@@ -37,7 +37,6 @@ streamlit and pandas for the Streamlit wrapper ([`streamlit_app.py`](streamlit_a
 python -m experiments.evaluate      # difficulty model + retrieval tables -> data/eval_report.md
 python -m experiments.grad_eval     # baselines, ablations, significance tests -> data/grad_eval.json
 python -m experiments.adapt_eval    # adaptive-level simulation -> data/adapt_eval.json
-python -m pytest                    # unit tests
 ```
 
 Every other experiment is in [`experiments/`](experiments/) too, one script per question, each writing
@@ -51,11 +50,7 @@ To rebuild the browser data:
 ```bash
 python -m lingualadder.export_web      # full-corpus index -> data/web/{en,es}.json (not committed)
 python -m lingualadder.export_sample   # demo sample from it -> docs/app/data/
-python -m lingualadder.web_parity      # Python's top-10 for sample queries -> tests/js/parity_expected.json
 ```
-
-JavaScript tests (Node, run from the repo root, need `data/web/` from `export_web`):
-`for t in tests/js/*_test.js; do node $t; done`. `parity_test.js` checks that the JavaScript ranking matches Python.
 
 ## Data
 
@@ -82,7 +77,7 @@ query ─► BM25 over the language's index (top 100 candidates)
 | `lingualadder/difficulty.py` | Logistic regression difficulty model (features z-scored per language) |
 | `lingualadder/search.py` | BM25 written from scratch, level-aware re-ranker, adaptive target |
 | `lingualadder/vocab.py`, `recommend.py`, `placement.py` | Known words, topic picks, placement scoring (Python copies of the browser rules, used by the experiments) |
-| `lingualadder/export_web.py`, `export_sample.py`, `web_parity.py` | Browser index (full and Pages sample) and the JS parity fixture |
+| `lingualadder/export_web.py`, `export_sample.py` | Browser index (full and Pages sample) |
 | `experiments/evaluate.py`, `grad_eval.py`, `adapt_eval.py` | Main results (tables below) |
 | `experiments/title_eval.py` | Title queries (exact, prefix, reordered) and the title bonuses |
 | `experiments/vocab_eval.py` | Vocabulary-aware ranking and looked-up word marks |
@@ -91,7 +86,6 @@ query ─► BM25 over the language's index (top 100 candidates)
 | `corpus_tools/` | One-off corpus growth and coverage scripts |
 | `docs/app/` | The app: JS BM25 + re-ranker (`ll.js`), interface (`app.js`), placement test, English/Spanish text |
 | `docs/index.html` | Project site |
-| `tests/`, `tests/js/` | Python tests; JavaScript tests and the mobile layout check |
 
 Levels: Beginner < 0.35 ≤ Intermediate < 0.65 ≤ Advanced, targets 0.20 / 0.50 / 0.80.
 
