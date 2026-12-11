@@ -27,6 +27,11 @@ const DOC = { id: 0, title: 1, url: 2, difficulty: 4, level: 5, topic: 7 };
 const cache = {};
 async function loadIndex(lang) {
   if (cache[lang]) return cache[lang];
+  // Streamlit embeds the index in the page: window.LL_EMBEDDED[lang] is the index or a promise of it.
+  if (window.LL_EMBEDDED && window.LL_EMBEDDED[lang]) {
+    cache[lang] = await window.LL_EMBEDDED[lang];
+    return cache[lang];
+  }
   const r = await fetch(`data/${lang}.json`);
   if (!r.ok) throw new Error(tr('load_err', { lang: langName(lang) }));
   const idx = await r.json();
