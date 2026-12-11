@@ -4,8 +4,7 @@
 
 Graduate Information Retrieval course project by Pradeep Reddy Sama, Marco Cerritos, Akshay Karasani and Ryan Zappone.
 
-- **Project site (questions, takeaways, results):** https://pradeepreddy0099.github.io/lingualadder/
-- **Live demo (runs in the browser, no install):** https://pradeepreddy0099.github.io/lingualadder/app/
+- **Live app (Streamlit, no install):** https://lingualadder-ir.streamlit.app/
 - **Data:** included in [`data/raw/`](data/raw/) (see [`data/README.md`](data/README.md))
 
 ## Set up and run
