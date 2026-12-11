@@ -1,14 +1,5 @@
-"""Export a compact per-language JSON index for the static, in-browser version (web/).
-
-python -m lingualadder.export_web [lang ...]
-
-File layout (web/data/<lang>.json):
-  {"lang", "n", "avgdl", "k1", "b", "alpha", "sigma", "topic_weight", "on_topic_min", "on_topic_first", "targets",
-   "docs":  [[id, title, url, snippet, difficulty, level, words, topic, source], ...],
-   "dl":    [doc_len, ...],
-   "terms": {term: [idf, d0, tf0, d1-d0, tf1, ...]}}     (doc ids delta-coded, tf as ints)
-The JS side recomputes BM25 exactly as search.py does, then applies the same reranker.
-"""
+"""Exports the full-corpus search index as JSON for the browser app (data/web/<lang>.json, not committed). Run
+`python -m lingualadder.export_web`; export_sample makes the Pages sample from it."""
 import json
 import sys
 
@@ -16,10 +7,15 @@ from .config import ALPHA, CANDIDATES, DATA_DIR, LEVELS, ON_TOPIC_FIRST, ON_TOPI
 from .search import LinguaLadder
 from .textproc import STOP, is_cjk
 
-WEB_DATA = DATA_DIR.parent / "web" / "data"
+WEB_DATA = DATA_DIR / "web"
 DEFAULT_LANGS = ["en", "es"]
 
 
+# File format, read by docs/app/ll.js:
+#   {"lang", "n", "avgdl", "k1", "b", "alpha", "sigma", "topic_weight", "on_topic_min", "on_topic_first", "targets",
+#    "docs":  [[id, title, url, snippet, difficulty, level, words, topic, source], ...],
+#    "dl":    [doc_len, ...],
+#    "terms": {term: [idf, d0, tf0, d1-d0, tf1, ...]}}     (doc ids delta-coded, tf as ints)
 def export_lang(ll, lang):
     docs = ll.docs[lang]
     ix = ll.indexes[lang]
@@ -51,7 +47,7 @@ def export_lang(ll, lang):
 
 def topic_labels(docs, lang):
     """Display label per seed topic: the seed article's own title when this language has one, else (Spanish)
-    the Wikipedia language-link label from data/topic_labels_es.json (python -m lingualadder.topic_labels)."""
+    the Wikipedia language-link label from data/topic_labels_es.json (python -m corpus_tools.topic_labels)."""
     import json
     from lingualadder.config import DATA_DIR
     labels = {d["topic"]: d["title"] for d in docs if d.get("topic") and d.get("en_title") == d["topic"] and not d.get("easy")}

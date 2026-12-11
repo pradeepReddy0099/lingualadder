@@ -5,6 +5,8 @@ data/*.sqlite
 data/models/
 .last_github_sync
 data/raw_big/
+data/web/
 data/external/
 data/index_*.pkl
 data/home_meta.json
+tests/

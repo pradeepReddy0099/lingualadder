@@ -81,7 +81,7 @@ footer{padding:32px 0;color:var(--muted);font-size:.9rem}
   <pre>query ─► BM25 over the language's index (top 100 candidates)
       ─► topic guard: query words in the title or lead? on-topic first, passing mentions after
       ─► re-rank: a · relevance + (1 − a) · exp(−(difficulty − target)² / 2σ²)   (a = 0.5, σ = 0.15)
-      ─► top 10 with level and CEFR badges ─► reader with highlight-to-translate
+      ─► top 10 with level and CEFR badges ─► tap any word to look it up
       ─► "too easy / too hard" feedback moves the learner's target level</pre>
   <p><strong>Difficulty model.</strong> Logistic regression on 15 features (sentence length and spread, word length, syllables per word, share of rare and core-vocabulary words, type-token ratio, clause markers, digits, parentheses, article length), z-scored within each language. Easy labels come from Simple English Wikipedia and Vikidia.</p>
   <p><strong>Levels.</strong> Beginner below 0.35, Intermediate 0.35 to 0.65, Advanced above 0.65, with targets 0.20, 0.50 and 0.80, plus an approximate CEFR band (A1 to C2). The band cut-offs were checked against externally labelled texts: English (Cambridge exam and ELG texts) lands on the right band about half the time and within one band 93% of the time; Spanish bands are only weakly validated (Spearman 0.18).</p>
@@ -118,9 +118,9 @@ footer{padding:32px 0;color:var(--muted);font-size:.9rem}
   <h2>Run it yourself</h2>
   <pre>git clone https://github.com/pradeepReddy0099/lingualadder.git
 cd lingualadder
-pip install -r requirements.txt      # Python 3.10+: flask, numpy, scikit-learn, scipy, ...
+pip install -r requirements.txt      # Python 3.10+: numpy, scikit-learn, scipy, ...
 python -m lingualadder.build         # ~15 s
-python app.py                        # http://127.0.0.1:5000</pre>
+python -m http.server -d docs        # http://localhost:8000/app/</pre>
   <p>Full setup and how to reproduce every number are in the <a href="https://github.com/pradeepReddy0099/lingualadder#readme">README</a>. Or skip setup and use the <a href="app/">browser demo</a>, which runs the same ranking in JavaScript on a topic-balanced sample (1,175 English and 1,139 Spanish articles) of the full corpus.</p>
 </section>
 

@@ -1,9 +1,5 @@
-"""Build step: clean corpus -> difficulty model -> BM25 indexes.
-
-Usage:  python -m lingualadder.build
-Reads data/raw/*.jsonl, writes data/corpus.jsonl, data/models/difficulty.pkl,
-data/index.pkl
-"""
+"""Build step: cleans data/raw, trains the difficulty model and writes the BM25 indexes (data/corpus.jsonl,
+data/models/, data/index.pkl). Run `python -m lingualadder.build`."""
 import json
 import pickle
 from collections import defaultdict

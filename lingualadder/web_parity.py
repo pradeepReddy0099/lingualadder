@@ -1,4 +1,4 @@
-"""Write web/parity_expected.json: Python's top-10 for sample queries, to check the JS port (node web/parity_test.js)."""
+"""Write tests/js/parity_expected.json: Python's top-10 for sample queries, to check the JS port (node tests/js/parity_test.js)."""
 import json
 
 from .config import DATA_DIR, LEVELS
@@ -26,7 +26,7 @@ def main():
                 res = ll.search(lang, q, v["target"], k=10, known=known)
                 out.append({"lang": lang, "query": q, "level": lvl, "target": v["target"], "vocab": True,
                             "unknown": unk, "ids": [r["id"] for r in res], "scores": [r["score"] for r in res]})
-    p = DATA_DIR.parent / "web" / "parity_expected.json"
+    p = DATA_DIR.parent / "tests" / "js" / "parity_expected.json"
     p.write_text(json.dumps(out, ensure_ascii=False))
     print(len(out), "cases ->", p)
 

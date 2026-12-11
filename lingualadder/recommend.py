@@ -1,9 +1,5 @@
-"""Recommended topics: the same rule as the browser version (web/app.js renderTopics).
-
-A topic scores the share of its articles within 0.15 of the learner's target difficulty, a small size term,
-a bonus for a climbable ladder (3+ near articles plus an easier and a harder one) and a small penalty per
-article already read. Topics with fewer than 3 articles are skipped. (Replaced the old raw near-count rule,
-which always picked the biggest topics; see recommend_eval.py.)"""
+"""Recommended topics: ranks topics by the share of their articles near the learner's level, with a bonus for a
+climbable ladder and a penalty for articles already read (same rule as docs/app/app.js)."""
 import json
 
 from .config import DATA_DIR

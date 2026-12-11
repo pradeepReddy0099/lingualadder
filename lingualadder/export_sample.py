@@ -1,18 +1,17 @@
-"""Build a small topic-balanced SAMPLE of the web index and a single-file page from it, for hosts that
-accept only one small HTML file (the Hark Page). Per language and topic it keeps up to 2 beginner,
-1 intermediate and 1 advanced article (deterministic), re-numbers postings, keeps the full-corpus idf.
-Usage: python -m lingualadder.export_sample [lang ...]  -> web/dist/lingualadder_sample.html"""
-import hashlib, json, os, sys
+"""Builds the small, topic-balanced sample of the browser index that GitHub Pages serves (up to 2 beginner, 1
+intermediate and 1 advanced article per topic). Run `python -m lingualadder.export_sample` (reads data/web/, writes
+docs/app/data/)."""
+import argparse, hashlib, json, os
 from collections import defaultdict
-from lingualadder import build_single
-W = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'web')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FULL = os.path.join(ROOT, 'data', 'web')
 QUOTA = {'beginner': 2, 'intermediate': 1, 'advanced': 1}
 
 
 def load_full(lang):
-    d = json.load(open(os.path.join(W, 'data', lang + '.json'), encoding='utf-8'))
+    d = json.load(open(os.path.join(FULL, lang + '.json'), encoding='utf-8'))
     for i in range(2, (d.get('parts') or 0) + 2):
-        d['terms'].update(json.load(open(os.path.join(W, 'data', f'{lang}.p{i}.json'), encoding='utf-8')))
+        d['terms'].update(json.load(open(os.path.join(FULL, f'{lang}.p{i}.json'), encoding='utf-8')))
     return d
 
 
@@ -42,28 +41,18 @@ def sample(d):
     return o
 
 
-def main(langs):
-    emb = {l: sample(load_full(l)) for l in langs}
-    if os.environ.get('LL_LITE_JSON'):  # also write the sample as plain data/<lang>.json files for static hosting (GitHub Pages)
-        out = os.environ['LL_LITE_JSON']; os.makedirs(out, exist_ok=True)
-        for l, o in emb.items():
-            f = os.path.join(out, l + '.json')
-            json.dump(o, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-            print(f, round(os.path.getsize(f) / 1e6, 2), 'MB')
-    for l, o in emb.items():
-        print(l, o['n'], 'docs,', len(o['terms']), 'terms')
-    rd = lambda f: open(os.path.join(W, f), encoding='utf-8').read()
-    html = rd('index.html')
-    data = 'window.LL_EMBEDDED=' + json.dumps(emb, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';'
-    html = html.replace('<link rel="stylesheet" href="style.css">', '<style>' + rd('style.css') + '</style>')
-    html = html.replace('<script src="i18n.js"></script>', '<script>' + rd('i18n.js') + '</script>')
-    html = html.replace('<script src="ll.js"></script>', '<script>' + data + '</script><script>' + rd('ll.js') + '</script>')
-    html = html.replace('<script src="placement.js"></script>', '<script>' + rd('placement.js') + '</script>')
-    html = html.replace('<script src="app.js"></script>', '<script>' + rd('app.js') + '</script>')
-    out = os.path.join(W, 'dist', 'lingualadder_sample.html')
-    open(out, 'w', encoding='utf-8').write(html)
-    print(out, round(len(html.encode()) / 1e6, 2), 'MB')
+def main(langs, out):
+    os.makedirs(out, exist_ok=True)
+    for l in langs:
+        o = sample(load_full(l))
+        f = os.path.join(out, l + '.json')
+        json.dump(o, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print(l, o['n'], 'docs,', len(o['terms']), 'terms ->', f, round(os.path.getsize(f) / 1e6, 2), 'MB')
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:] or ['en', 'es'])
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument('langs', nargs='*', default=['en', 'es'])
+    ap.add_argument('--out', default=os.path.join(ROOT, 'docs', 'app', 'data'))
+    a = ap.parse_args()
+    main(a.langs, a.out)

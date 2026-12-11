@@ -1,11 +1,5 @@
-// LinguaLadder placement test: estimates a learner's reading level from performance, not self-report.
-// Part 1 (vocabulary): yes/no checklist of real words from six corpus-frequency bands plus invented
-//   pseudowords; the hit rate is corrected for guessing with the false-alarm rate (Meara-style).
-// Part 2 (reading): adaptive cloze. Each item is the opening of a real article from the index at a
-//   given difficulty quantile with one content word blanked and four options; a staircase moves the
-//   quantile up after a correct answer and down after a wrong one, with a shrinking step.
-// The two parts combine into a difficulty quantile, turned into a per-language target difficulty.
-// Works in browsers (window.LLPlace) and Node (module.exports).
+// LinguaLadder placement test: a vocabulary checklist (with made-up words to catch guessing), then adaptive
+// fill-in-the-blank passages, combined into the learner's reading level. Works in browsers and Node.
 (function (root) {
   const VOWELS = { en: 'aeiou', es: 'aeiou' };
 

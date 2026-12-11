@@ -9,7 +9,13 @@ Graduate Information Retrieval course project by Pradeep Reddy Sama, Marco Cerri
 
 ## Set up and run
 
-Requires **Python 3.10+** and an internet connection only for highlight-to-translate.
+The app runs entirely in the browser ([`docs/app/`](docs/app/)), so trying it needs no install:
+
+```bash
+python -m http.server -d docs     # open http://localhost:8000/app/  (same app and data as the live demo)
+```
+
+Python (**3.10+**) is for building the index and reproducing the results:
 
 ```bash
 git clone https://github.com/pradeepReddy0099/lingualadder.git
@@ -17,43 +23,49 @@ cd lingualadder
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python -m lingualadder.build      # trains the difficulty model, builds BM25 indexes from data/raw (~15 s)
-python app.py                     # open http://127.0.0.1:5000
 ```
 
-Or run `./run.sh` (install, build, evaluate, start the app).
+Or run `./run.sh` (install, build, evaluate, serve the app).
 
-**Dependencies** (`requirements.txt`): flask, requests, regex, numpy, scikit-learn, scipy, snowballstemmer, pytest.
-No API key is needed. Translation uses the free Google Translate endpoint with MyMemory as a fallback; set
-`GOOGLE_API_KEY` to use Google Cloud Translation instead.
+**Dependencies** (`requirements.txt`): requests, regex, numpy, scikit-learn, scipy, snowballstemmer;
+streamlit and pandas for the Streamlit wrapper ([`streamlit_app.py`](streamlit_app.py), same interface as the demo).
 
 **Reproduce the results**
 
 ```bash
-python -m lingualadder.evaluate      # difficulty model + retrieval tables -> data/eval_report.md
-python -m lingualadder.grad_eval     # baselines, ablations, significance tests -> data/grad_eval.json
-python -m lingualadder.adapt_eval    # adaptive-level simulation -> data/adapt_eval.json
-pytest                               # unit tests
+python -m experiments.evaluate      # difficulty model + retrieval tables -> data/eval_report.md
+python -m experiments.grad_eval     # baselines, ablations, significance tests -> data/grad_eval.json
+python -m experiments.adapt_eval    # adaptive-level simulation -> data/adapt_eval.json
 ```
 
-**Browser version:** `python -m lingualadder.export_web` writes `web/data/{en,es}.json`; then serve `web/`
-(`python -m http.server -d web`). `node web/parity_test.js` checks that the JavaScript ranking matches Python.
-The copy in `docs/app/` is what GitHub Pages serves. Because the full index is about 50 MB, Pages carries a topic-balanced demo sample instead
-(1,175 English and 1,139 Spanish articles, 5.2 MB; `LL_LITE_JSON=docs/app/data python -m lingualadder.export_sample`), and the page says so under the results.
-The full-corpus index in `web/data/` is what the parity test and a local server use.
+Every other experiment is in [`experiments/`](experiments/) too, one script per question, each writing
+`data/<name>.json` (see the table below).
+
+**Browser version:** [`docs/app/`](docs/app/) is the only copy of the app; GitHub Pages and the Streamlit wrapper
+both serve it. Because the full index is about 50 MB, it carries a topic-balanced demo sample
+(1,175 English and 1,139 Spanish articles, 5.2 MB, in `docs/app/data/`), and the page says so under the results.
+To rebuild the browser data:
+
+```bash
+python -m lingualadder.export_web      # full-corpus index -> data/web/{en,es}.json (not committed)
+python -m lingualadder.export_sample   # demo sample from it -> docs/app/data/
+```
 
 ## Data
 
 17,208 articles collected from Wikipedia through the MediaWiki API on 304 topics (volcanoes, football, chocolate,
 Frida Kahlo, chess, ...): **8,408 English** (2,114 easy) and **8,800 Spanish** (2,086 easy). The easy examples come from Simple English Wikipedia
 and Vikidia; the regular ones from English and Spanish Wikipedia. The raw JSONL files are in `data/raw/`; re-collect
-with `python -m lingualadder.collect` (~15 minutes). Text is CC BY-SA.
+with `python -m lingualadder.collect` (~15 minutes). Text is CC BY-SA. The scripts that later grew and patched
+the corpus (larger collection, Spanish growth, level-coverage fills, Spanish topic labels) are in
+[`corpus_tools/`](corpus_tools/); their output is already in `data/raw/`, so they are not needed to rebuild.
 
 ## How it works
 
 ```
 query ─► BM25 over the language's index (top 100 candidates)
       ─► re-rank:  score = a · BM25/max  +  (1 − a) · exp(−(difficulty − target)² / 2σ²)     a = 0.5, σ = 0.15
-      ─► top 10 with level + CEFR badges ─► reader with highlight-to-translate
+      ─► top 10 with level + CEFR badges ─► tap any word to look it up (Wiktionary)
       ─► "too easy / too hard" feedback moves the learner's target level
 ```
 
@@ -63,10 +75,16 @@ query ─► BM25 over the language's index (top 100 candidates)
 | `lingualadder/textproc.py` | Tokenization and the 15 difficulty features |
 | `lingualadder/difficulty.py` | Logistic regression difficulty model (features z-scored per language) |
 | `lingualadder/search.py` | BM25 written from scratch, level-aware re-ranker, adaptive target |
-| `lingualadder/translate.py` | Highlight-to-translate with a SQLite cache |
-| `lingualadder/evaluate.py`, `grad_eval.py`, `adapt_eval.py` | Experiments |
-| `app.py`, `templates/`, `static/` | Flask app: profile, search, BM25 side-by-side, reader, word list |
-| `web/` | Static in-browser version (JS BM25 + re-ranker) |
+| `lingualadder/vocab.py`, `recommend.py`, `placement.py` | Known words, topic picks, placement scoring (Python copies of the browser rules, used by the experiments) |
+| `lingualadder/export_web.py`, `export_sample.py` | Browser index (full and Pages sample) |
+| `experiments/evaluate.py`, `grad_eval.py`, `adapt_eval.py` | Main results (tables below) |
+| `experiments/title_eval.py` | Title queries (exact, prefix, reordered) and the title bonuses |
+| `experiments/vocab_eval.py` | Vocabulary-aware ranking and looked-up word marks |
+| `experiments/cefr_validate.py`, `cefr_es_exp.py`, `cefr_split.py` | CEFR band validation, the Spanish CEFR experiment, display split of the top band |
+| `experiments/` (others) | Difficulty-model variants, ranking sweeps, placement, recommendation and read-next checks |
+| `corpus_tools/` | One-off corpus growth and coverage scripts |
+| `docs/app/` | The app: JS BM25 + re-ranker (`ll.js`), interface (`app.js`), placement test, English/Spanish text |
+| `docs/index.html` | Project site |
 
 Levels: Beginner < 0.35 ≤ Intermediate < 0.65 ≤ Advanced, targets 0.20 / 0.50 / 0.80.
 
@@ -104,4 +122,4 @@ measure); simulated rather than real learners; easy articles are still fewer tha
 
 
 ## CEFR bands, validated
-`python -m lingualadder.cefr_validate` scores externally CEFR-labelled texts (UniversalCEFR: Cambridge exams and ELG for English, Kwiziq and Habla Cultura for Spanish) with the production difficulty model. English: Spearman 0.84 with the CEFR level, bands exact 51% / within one band 93% on held-out texts (the old bands: 5% / 39%). Spanish: Spearman 0.18, bands exact 27% / within one 67%, no better than always guessing the most common level, so Spanish bands are indicative only (see CHANGELOG).
+`python -m experiments.cefr_validate` scores externally CEFR-labelled texts (UniversalCEFR: Cambridge exams and ELG for English, Kwiziq and Habla Cultura for Spanish) with the production difficulty model. English: Spearman 0.84 with the CEFR level, bands exact 51% / within one band 93% on held-out texts (the old bands: 5% / 39%). Spanish: Spearman 0.18, bands exact 27% / within one 67%, no better than always guessing the most common level, so Spanish bands are indicative only (see CHANGELOG).

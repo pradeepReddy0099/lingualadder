@@ -1,10 +1,5 @@
-"""BM25 retrieval plus level-aware re-ranking (the core LinguaLadder algorithm).
-
-final(d) = ALPHA * bm25(d) / max_bm25  +  (1 - ALPHA) * exp(-(diff(d) - t)^2 / (2 * SIGMA^2))
-
-where diff(d) in [0, 1] is the article's predicted difficulty and t is the
-learner's target level.
-"""
+"""BM25 retrieval plus level-aware re-ranking, the core LinguaLadder algorithm: score = ALPHA * bm25 / max_bm25 +
+(1 - ALPHA) * exp(-(difficulty - target)^2 / (2 * SIGMA^2))."""
 import json
 import math
 import pickle
@@ -245,7 +240,7 @@ def adapt_target(target, feedback, step=0.05, lo=0.0, hi=1.0):
 
 
 # Upper cut-offs of A1..C1 on the 0-1 difficulty score, one set per language. Fitted by distribution matching
-# on externally CEFR-labelled texts (python -m lingualadder.cefr_validate): English = Cambridge exam texts + ELG
+# on externally CEFR-labelled texts (python -m experiments.cefr_validate): English = Cambridge exam texts + ELG
 # (1,043 texts, A1-C2), Spanish = Kwiziq reading texts (206 texts, A1-C1). Spanish has no C2 texts, so its C2
 # cut (0.98) is the old corpus-quantile value and is NOT validated. Everything above the last cut is C2.
 CEFR_CUTS = {
@@ -264,7 +259,7 @@ def cefr_label(difficulty, lang="en"):
     return "C2"
 
 
-# Display-only split of the crowded top band (python -m lingualadder.cefr_split): the part of the band at or above
+# Display-only split of the crowded top band (python -m experiments.cefr_split): the part of the band at or above
 # the corpus median of that band is shown with a "+" (en: C2+, es: C1+). Validated bands are untouched.
 CEFR_SPLIT = {"en": ("C2", 0.9496), "es": ("C1", 0.8696)}
 

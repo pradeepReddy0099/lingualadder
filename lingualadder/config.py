@@ -43,15 +43,15 @@ LEVELS = {
     "advanced": {"label": "Advanced (C1+)", "target": 0.80},
 }
 
-# Ranking parameters (tuned in evaluate.py).
+# Ranking parameters (tuned in experiments/evaluate.py).
 ALPHA = 0.5     # weight of relevance vs. level fit
 SIGMA = float(__import__('os').environ.get('LL_SIGMA', '0.15'))    # width of the level-fit curve
 CANDIDATES = 100
 TOPIC_WEIGHT = 0.4      # share of relevance from query words in the title / lead (vs. body BM25)
 ON_TOPIC_MIN = 0.5      # topical share needed to count as on-topic
 VOCAB_SIZES = {"beginner": 300, "intermediate": 1500, "advanced": 5000}  # assumed known words per level
-VOCAB_BETA = 0.5       # weight of the known-word share when a learner vocabulary is supplied (see vocab_eval)
-TITLE_BONUS = float(__import__('os').environ.get('LL_TITLE_BONUS', '0.5'))  # score added when the query equals the article title (see nav_eval)
+VOCAB_BETA = 0.5       # weight of the known-word share when a learner vocabulary is supplied (see experiments/vocab_eval.py)
+TITLE_BONUS = float(__import__('os').environ.get('LL_TITLE_BONUS', '0.5'))  # score added when the query equals the article title (see experiments/title_eval.py)
 ON_TOPIC_FIRST = True   # articles that only mention the query in passing rank after on-topic ones
 
 SEED_TOPICS = [

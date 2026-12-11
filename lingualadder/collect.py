@@ -1,18 +1,5 @@
-"""Collect a topical, multilingual Wikipedia corpus through the MediaWiki API.
-
-Steps
-1. For each seed topic, find similar English articles with CirrusSearch
-   (`morelike:`), so every article remembers which topic cluster it came from.
-2. Map those English titles to the other languages with interlanguage links
-   (including Simple English, the "easy" English edition).
-3. Download plain text (TextExtracts) for every title in every language.
-4. Add easy articles from Vikidia (Spanish and French), matched by title and
-   topped up with random pages.
-
-Output: data/raw/<source>.jsonl  (one article per line)
-
-Usage:  python -m lingualadder.collect [--per-seed 12] [--workers 8]
-"""
+"""Collects the topical Wikipedia corpus (regular articles plus easy ones from Simple English Wikipedia and
+Vikidia) through the MediaWiki API into data/raw/. Run `python -m lingualadder.collect`."""
 import argparse
 import json
 import random

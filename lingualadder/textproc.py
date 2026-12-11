@@ -1,10 +1,5 @@
-"""Language-aware text processing that works for any script.
-
-* Words are runs of letters and combining marks (\\p{L}\\p{M}), so Devanagari
-  vowel signs stay inside their word, unlike Python's built-in \\w.
-* Languages written without spaces (Japanese, Chinese, Thai) are indexed as
-  overlapping character bigrams, a standard trick for CJK retrieval.
-"""
+"""Tokenizing and difficulty features for any script: words are runs of letters and combining marks, and languages
+written without spaces are indexed as character bigrams."""
 import os
 import math
 
